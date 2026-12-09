@@ -1,0 +1,117 @@
+import java.util.Scanner;
+
+/**
+ * Simple Scientific Calculator for Java beginners.
+ * Concepts used: Scanner (input), switch, methods, loops, Math class.
+ */
+public class ScientificCalculator {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            printMenu();
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1: // Addition
+                    System.out.println("Result = " + (readNumber(sc, "first") + readNumber(sc, "second")));
+                    break;
+                case 2: // Subtraction
+                    System.out.println("Result = " + (readNumber(sc, "first") - readNumber(sc, "second")));
+                    break;
+                case 3: // Multiplication
+                    System.out.println("Result = " + (readNumber(sc, "first") * readNumber(sc, "second")));
+                    break;
+                case 4: // Division
+                    double a = readNumber(sc, "first");
+                    double b = readNumber(sc, "second");
+                    if (b == 0) {
+                        System.out.println("Error: cannot divide by zero!");
+                    } else {
+                        System.out.println("Result = " + (a / b));
+                    }
+                    break;
+                case 5: // Power
+                    double base = readNumber(sc, "base");
+                    double exp = readNumber(sc, "exponent");
+                    System.out.println("Result = " + Math.pow(base, exp));
+                    break;
+                case 6: // Square root
+                    double n = readNumber(sc, "a");
+                    if (n < 0) {
+                        System.out.println("Error: square root of a negative number!");
+                    } else {
+                        System.out.println("Result = " + Math.sqrt(n));
+                    }
+                    break;
+                case 7: // Sine (degrees)
+                    System.out.println("Result = " + Math.sin(Math.toRadians(readNumber(sc, "angle in degrees"))));
+                    break;
+                case 8: // Cosine (degrees)
+                    System.out.println("Result = " + Math.cos(Math.toRadians(readNumber(sc, "angle in degrees"))));
+                    break;
+                case 9: // Tangent (degrees)
+                    System.out.println("Result = " + Math.tan(Math.toRadians(readNumber(sc, "angle in degrees"))));
+                    break;
+                case 10: // Log base 10
+                    double l = readNumber(sc, "a positive");
+                    if (l <= 0) {
+                        System.out.println("Error: log needs a positive number!");
+                    } else {
+                        System.out.println("Result = " + Math.log10(l));
+                    }
+                    break;
+                case 11: // Natural log
+                    double ln = readNumber(sc, "a positive");
+                    if (ln <= 0) {
+                        System.out.println("Error: ln needs a positive number!");
+                    } else {
+                        System.out.println("Result = " + Math.log(ln));
+                    }
+                    break;
+                case 12: // Factorial
+                    int f = (int) readNumber(sc, "whole (0-20)");
+                    if (f < 0 || f > 20) {
+                        System.out.println("Error: enter a whole number from 0 to 20!");
+                    } else {
+                        System.out.println("Result = " + factorial(f));
+                    }
+                    break;
+                case 0:
+                    System.out.println("Goodbye!");
+                    break;
+                default:
+                    System.out.println("Invalid choice, try again.");
+            }
+        } while (choice != 0);
+
+        sc.close();
+    }
+
+    static void printMenu() {
+        System.out.println("\n===== SCIENTIFIC CALCULATOR =====");
+        System.out.println(" 1. Add          2. Subtract");
+        System.out.println(" 3. Multiply     4. Divide");
+        System.out.println(" 5. Power        6. Square root");
+        System.out.println(" 7. sin(deg)     8. cos(deg)");
+        System.out.println(" 9. tan(deg)    10. log10");
+        System.out.println("11. ln          12. Factorial");
+        System.out.println(" 0. Exit");
+    }
+
+    static double readNumber(Scanner sc, String label) {
+        System.out.print("Enter " + label + " number: ");
+        return sc.nextDouble();
+    }
+
+    static long factorial(int n) {
+        long result = 1;
+        for (int i = 2; i <= n; i++) {
+            result *= i;
+        }
+        return result;
+    }
+}
